@@ -8,7 +8,7 @@
     "sub-include.twig": [
         [
             "include.twig:3",
-            "array{app: Symfony\\Bridge\\Twig\\AppVariable, title: 'Welcome'}"
+            "array{title: 'Welcome', app: Symfony\\Bridge\\Twig\\AppVariable}"
         ]
     ],
     "include.twig": [
