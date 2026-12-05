@@ -12,4 +12,18 @@ abstract class Template
      * @var array<string, array{self, string}>
      */
     protected $blocks = [];
+
+    /**
+     * Alias to original block name, written by {% use %} with "as".
+     *
+     * @var array<string, string>
+     */
+    protected $traitAliases = [];
+
+    /**
+     * Horizontal reuse ({% use %}) assigns this back to $blocks.
+     *
+     * @return array<string, array{self, string}>
+     */
+    public function getBlocks(): array {}
 }
