@@ -37,6 +37,6 @@ https://twig.symfony.com/doc/3.x/filters/abs.html
 
 https://twig.symfony.com/doc/3.x/filters/round.html
 \Twig\Extension\CoreExtension::round
-{% assert_type 42.55 | round 'float' %}
-{% assert_type 42.55 | round(1, 'floor') 'float' %}
-{% assert_type 42.55 | round(1, 'ceil') 'float' %}
+{% assert_type 42.55 | round 'float<42.0, 43.0>' %}
+{% assert_type 42.55 | round(1, 'floor') '42.0' %}
+{% assert_type 42.55 | round(1, 'ceil') '43.0' %}
