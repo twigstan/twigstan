@@ -1,0 +1,5 @@
+{% use '@EndToEnd/LevelMax/_use_blocks.twig' with greeting as base_greeting %}
+
+{{ block('base_greeting') }}
+
+{% block greeting %}{{ block('base_greeting') }} again{% endblock %}
