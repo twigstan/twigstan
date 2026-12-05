@@ -18,7 +18,7 @@
     "footer.twig": [
         [
             "child.twig:6",
-            "array{app: Symfony\\Bridge\\Twig\\AppVariable, title: 'RenderAction'|'RenderViewAction', description: 'Description', year: 2024}"
+            "array{title: 'RenderAction'|'RenderViewAction', description: 'Description', app: Symfony\\Bridge\\Twig\\AppVariable, year: 2024}"
         ]
     ]
 }
