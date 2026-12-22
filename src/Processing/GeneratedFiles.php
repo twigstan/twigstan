@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace TwigStan\Processing;
 
 use Symfony\Component\Filesystem\Filesystem;
+use Symfony\Component\Filesystem\Path;
 use Symfony\Component\Finder\Finder;
 
 /**
@@ -33,8 +34,10 @@ final readonly class GeneratedFiles
      */
     public function removeAllExcept(string $directory, array $files): void
     {
+        $filesToKeep = array_flip(array_map(Path::normalize(...), $files));
+
         foreach (Finder::create()->files()->in($directory) as $file) {
-            if ( ! in_array($file->getPathname(), $files, true)) {
+            if ( ! isset($filesToKeep[Path::normalize($file->getPathname())])) {
                 $this->filesystem->remove($file->getPathname());
             }
         }
