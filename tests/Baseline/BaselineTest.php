@@ -9,7 +9,10 @@ use Symfony\Component\Console\Output\BufferedOutput;
 use Throwable;
 use TwigStan\Application\AnalyzeCommand;
 use TwigStan\DependencyInjection\ContainerFactory;
+use TwigStan\Error\Baseline\PhpBaselineDumper;
+use TwigStan\Error\BaselineError;
 use TwigStan\ErrorHelper;
+use TwigStan\PHPStan\Analysis\Error;
 
 final class BaselineTest extends TestCase
 {
@@ -86,5 +89,27 @@ final class BaselineTest extends TestCase
         )->create();
 
         return $container->getByType(AnalyzeCommand::class);
+    }
+
+    public function testBaselinePathOutsideBaselineDirectory(): void
+    {
+        $parentTemplate = __DIR__ . '/PathOutsideBaseline/parent.html.twig';
+        $errors = [new BaselineError('Error in parent.', null, $parentTemplate)];
+
+        $dump = (new PhpBaselineDumper())->dump(
+            $errors,
+            __DIR__ . '/PathOutsideBaseline/Baseline',
+        );
+
+        self::assertSame(
+            file_get_contents(__DIR__ . '/PathOutsideBaseline/Baseline/expected.php'),
+            $dump,
+        );
+
+        $baselineErrors = include __DIR__ . '/PathOutsideBaseline/Baseline/expected.php';
+        self::assertIsArray($baselineErrors);
+        self::assertCount(1, $baselineErrors);
+        self::assertInstanceOf(BaselineError::class, $baselineErrors[0]);
+        self::assertTrue($baselineErrors[0]->shouldIgnore(new Error('Error in parent.', twigFile: $parentTemplate)));
     }
 }
