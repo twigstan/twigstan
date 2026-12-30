@@ -161,7 +161,22 @@ final class AnalyzeCommand extends Command
                 }
             }
 
+            // Only the first location is printed, so render points that got there in different ways look the same.
+            $printedRenderPoints = [];
             foreach ($error->renderPoints as $renderPoint) {
+                $key = sprintf(
+                    '%s:%d%s',
+                    $renderPoint->sourceLocation->fileName,
+                    $renderPoint->sourceLocation->lineNumber,
+                    $output->isVeryVerbose() ? $renderPoint->context : '',
+                );
+
+                if (isset($printedRenderPoints[$key])) {
+                    continue;
+                }
+
+                $printedRenderPoints[$key] = true;
+
                 $errorOutput->write('🎯 ');
                 $errorOutput->writeln($this->linkify(
                     $renderPoint->sourceLocation->fileName,
