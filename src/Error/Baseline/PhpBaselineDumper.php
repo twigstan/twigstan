@@ -27,13 +27,13 @@ final readonly class PhpBaselineDumper implements BaselineDumper
             );
             $output .= sprintf(
                 "        __DIR__ . %s,\n",
-                var_export(Path::join(
-                    DIRECTORY_SEPARATOR,
-                    Path::makeRelative(
+                var_export(
+                    DIRECTORY_SEPARATOR . Path::makeRelative(
                         $error->path,
                         $baselineDirectory,
                     ),
-                ), true),
+                    true,
+                ),
             );
             $output .= sprintf(
                 "        %s,\n",

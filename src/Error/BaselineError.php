@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace TwigStan\Error;
 
 use Stringable;
+use Symfony\Component\Filesystem\Path;
 use TwigStan\PHPStan\Analysis\Error;
 
 final class BaselineError implements Stringable
@@ -35,7 +36,7 @@ final class BaselineError implements Stringable
             return false;
         }
 
-        if ($this->path !== $error->twigFile) {
+        if ($error->twigFile === null || Path::canonicalize($this->path) !== Path::canonicalize($error->twigFile)) {
             return false;
         }
 
